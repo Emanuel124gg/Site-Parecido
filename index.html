@@ -45,7 +45,7 @@ function show(id,updateUrl=true){['home','diploma','admin','placeholder'].forEac
 function restorePageFromUrl(){const u=new URL(location.href);const page=u.searchParams.get('pagina');if(page==='diploma'||page==='admin'||page==='placeholder')show(page,false);else show('home',false)}
 window.addEventListener('popstate',restorePageFromUrl);
 restorePageFromUrl();
-const STATIC_DIPLOMA={code:'450.450.aed3752bbb88',holder:'Gabriel da Silva Mota',course:'Letras Português e Inglês',issuer:'Centro Universitário Filadélfia – UniFil',date:'04/07/2026',pdfUrl:'./Diploma-Gabriel-copia.pdf',pdfName:'Diploma-Gabriel-copia.pdf',record:'44556 · Livro CRD-159 · folha 96'};
+const STATIC_DIPLOMA={code:'450.450.aed3752bbb88',holder:'Gabriel da Silva Mota',course:'Letras Português e Inglês',issuer:'Centro Universitário Filadélfia – UniFil',date:'04/07/2026',pdfUrl:'./Diploma%20Gabriel%20.pdf',pdfName:'Diploma Gabriel .pdf',record:'44556 · Livro CRD-159 · folha 96'};
 let captchaToken=false;const captchaCheck=document.getElementById('captchaCheck');captchaCheck.onclick=()=>{captchaToken=!captchaToken;captchaCheck.classList.toggle('checked',captchaToken);captchaCheck.setAttribute('aria-pressed',String(captchaToken));document.getElementById('captchaMark').textContent=captchaToken?'✓':'';document.getElementById('captchaLabel').textContent=captchaToken?'Verificação visual concluída':'Não sou um robô';};
 const STORE='site-parecido-diplomas-v2';function getRecords(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}function saveRecords(r){localStorage.setItem(STORE,JSON.stringify(r))}
 function setMessage(text,type=''){const e=document.getElementById('lookupMessage');e.textContent=text;e.className='message '+type}
