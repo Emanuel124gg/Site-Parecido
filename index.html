@@ -47,9 +47,9 @@ function renderDiploma(item){document.getElementById('lookupScreen').hidden=true
 function restorePageFromUrl(){const path=decodeURIComponent(location.pathname);const match=path.match(/^\/diploma\/([^/]+)\/?$/);const u=new URL(location.href);if(match){show('diploma',false);const item=findRecord(match[1]);if(item)renderDiploma(item);else{document.getElementById('lookupScreen').hidden=false;document.getElementById('resultScreen').hidden=true;setMessage('Documento não encontrado. Confira o código informado.','error')}return}const page=u.searchParams.get('pagina');if(page==='admin'||page==='placeholder')show(page,false);else show('home',false)}
 window.addEventListener('popstate',restorePageFromUrl);
 const STATIC_DIPLOMA={code:'450.450.aed3752bbb88',holder:'Gabriel da Silva Mota',course:'Letras Português e Inglês',issuer:'Centro Universitário Filadélfia – UniFil',date:'04/07/2026',pdfUrl:'./Diploma%20Gabriel%20.pdf',pdfName:'Diploma Gabriel .pdf',record:'44556 · Livro CRD-159 · folha 96'};
-restorePageFromUrl();
 let captchaToken=false;const captchaCheck=document.getElementById('captchaCheck');captchaCheck.onclick=()=>{captchaToken=!captchaToken;captchaCheck.classList.toggle('checked',captchaToken);captchaCheck.setAttribute('aria-pressed',String(captchaToken));document.getElementById('captchaMark').textContent=captchaToken?'✓':'';document.getElementById('captchaLabel').textContent=captchaToken?'Verificação visual concluída':'Não sou um robô';};
 const STORE='site-parecido-diplomas-v2';function getRecords(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}function saveRecords(r){localStorage.setItem(STORE,JSON.stringify(r))}
+restorePageFromUrl();
 function setMessage(text,type=''){const e=document.getElementById('lookupMessage');e.textContent=text;e.className='message '+type}
 function toggleDetail(id){const e=document.getElementById(id);e.hidden=!e.hidden}
 function resetLookup(){document.getElementById('lookupScreen').hidden=false;document.getElementById('resultScreen').hidden=true;document.getElementById('lookupForm').reset();setMessage('')}
